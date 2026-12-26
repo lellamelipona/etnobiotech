@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EtnobioTech | Inteligência Territorial & Bioeconomia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b0f;
+      --card: rgba(13, 20, 28, 0.82);
+      --border: rgba(255, 255, 255, 0.1);
+      --neon: #00f5a0;
+      --cyan: #00d9f5;
+      --text: #e6edf3;
+      --muted: #8b949e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top right, #0e1e26 0%, #070b0f 45%, #05080b 100%) fixed;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(0, 245, 160, 0.25);
+      background: rgba(11, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--neon);
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--neon);
+      color: #070b0f;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(0, 245, 160, 0.45);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(0, 217, 245, 0.5);
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--cyan);
+      color: #070b0f;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 50px 20px 70px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 245, 160, 0.1);
+      border: 1px solid rgba(0, 245, 160, 0.35);
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      max-width: 780px;
+      margin-bottom: 50px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #c9d1d9;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--neon);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .kpi-card .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--neon);
+    }
+
+    .kpi-card .label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      color: var(--cyan);
+      margin-bottom: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #c9d1d9;
+    }
+
+    .partners {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .partner-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--neon);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">ETNOBIOTECH <span>| SAFe-UFPE</span></div>
+      <a class="btn-primary" href="https://SEU-USUARIO.shinyapps.io/etnobiotech/" target="_blank">
+        Acessar Plataforma
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Bioeconomia • Agropecuária • BNDES Garagem</div>
+      <h1>Inteligência territorial e laboratório móvel para gerar renda no campo.</h1>
+      <p>
+        A <strong>EtnobioTech</strong> é uma plataforma <em>phygital</em> (software em R/IA + laboratório itinerante)
+        que diagnostica territórios via etnobiologia, estrutura cadeias produtivas
+        (<strong>mel, tilápia/aquaponia, aves e SAFs/horta</strong>) e realiza análises rápidas de solo, água e bioinsumos.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://SEU-USUARIO.shinyapps.io/etnobiotech/" target="_blank">
+          Abrir App v6.6 (Ao Vivo)
+        </a>
+        <a class="btn-outline" href="https://www.instagram.com/safe_ufpe/" target="_blank">
+          Conhecer o SAFe-UFPE
+        </a>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi-card">
+        <div class="num">73</div>
+        <div class="label">Ações de campo em PE</div>
+      </div>
+      <div class="kpi-card">
+        <div class="num">2.300+</div>
+        <div class="label">Beneficiários diretos</div>
+      </div>
+      <div class="kpi-card">
+        <div class="num">10</div>
+        <div class="label">Projetos parceiros</div>
+      </div>
+      <div class="kpi-card">
+        <div class="num">12</div>
+        <div class="label">Escolas EREM atendidas</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Nossas Frentes de Atuação</h2>
+    <section class="grid-3">
+      <div class="card">
+        <h3>Plataforma R/IA & Acessibilidade</h3>
+        <p>
+          Diagnósticos em linguagem acessível com leitura em áudio, mapas em tempo real (Open-Meteo),
+          monitoramento de solo, mel, água/pH e aves, além de relatórios prontos em CSV e Word para ATER e PNAE.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Laboratório Itinerante</h3>
+        <p>
+          Unidade móvel de bioanálise rápida de solo, água, mel e bioinsumos, levando extensão rural (ATER)
+          e oficinas científicas sobre abelhas nativas e clima diretamente para comunidades e escolas públicas.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Consultoria Ambiental de Impacto</h3>
+        <p>
+          Apoio a planos de manejo, restauração ecológica e EIA/RIMA acelerados pela base de dados
+          etnobiológicos e de biodiversidade coletada nos territórios.
+        </p>
+      </div>
+    </section>
+
+    <h2 class="section-title">Parceiros e Validação em Campo</h2>
+    <section class="partners">
+      <div class="partner-pill">UFPE / SAFe-UFPE</div>
+      <div class="partner-pill">SEBRAE</div>
+      <div class="partner-pill">Prefeitura do Recife</div>
+      <div class="partner-pill">SUAPE</div>
+      <div class="partner-pill">D&amp;A Consult</div>
+      <div class="partner-pill">LABioPlante</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong>EtnobioTech</strong> — Jaboatão dos Guararapes / Recife, PE •
+      Contato: <a href="mailto:mirella.ribeiro@ufpe.br">mirella.ribeiro@ufpe.br</a>
+    </p>
+  </footer>
+
+</body>
+</html>
