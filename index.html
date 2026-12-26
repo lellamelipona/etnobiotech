@@ -3,231 +3,267 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EtnobioTech | Inteligência Territorial & Bioeconomia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <title>EtnobioTech — Inteligência Territorial &amp; Módulo 16 m² ESG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #070b0f;
-      --card: rgba(13, 20, 28, 0.82);
-      --border: rgba(255, 255, 255, 0.1);
-      --neon: #00f5a0;
-      --cyan: #00d9f5;
-      --text: #e6edf3;
-      --muted: #8b949e;
+    /* Reset corrigido com seletor universal */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #070b0f;
+      --bg-card: rgba(13, 20, 28, 0.82);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --neon: #00f5a0;
+      --cyan: #00d9f5;
+      --amber: #ffb703;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top right, #0e1e26 0%, #070b0f 45%, #05080b 100%) fixed;
+      background: radial-gradient(circle at top right, #0e1e26 0%, #070b0f 48%, #05080b 100%) fixed;
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
     }
 
     header {
-      border-bottom: 1px solid rgba(0, 245, 160, 0.25);
-      background: rgba(11, 17, 23, 0.85);
-      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 50;
+      background: rgba(7, 11, 15, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 245, 160, 0.22);
     }
 
-    .nav-container {
-      max-width: 1100px;
+    .nav-wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
     }
 
     .brand {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      font-size: 1.25rem;
+      letter-spacing: 1.4px;
       color: var(--neon);
+      text-decoration: none;
     }
 
     .brand span {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 0.78rem;
       font-weight: 400;
-      margin-left: 6px;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--neon);
-      color: #070b0f;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 8px;
       letter-spacing: 0.5px;
-      text-transform: uppercase;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 22px rgba(0, 245, 160, 0.45);
-    }
-
-    .btn-outline {
-      display: inline-block;
-      border: 1px solid rgba(0, 217, 245, 0.5);
-      color: var(--cyan);
-      font-weight: 600;
-      font-size: 14px;
+    nav a {
+      color: var(--muted);
       text-decoration: none;
-      padding: 11px 22px;
-      border-radius: 8px;
-      transition: background 0.2s ease, color 0.2s ease;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-left: 20px;
+      transition: color 0.2s ease;
     }
 
-    .btn-outline:hover {
-      background: var(--cyan);
-      color: #070b0f;
+    nav a:hover {
+      color: var(--neon);
     }
 
-    main {
-      max-width: 1100px;
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 50px 20px 70px;
+      padding: 56px 24px;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(0, 245, 160, 0.1);
-      border: 1px solid rgba(0, 245, 160, 0.35);
-      color: var(--neon);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 20px;
+      color: var(--neon);
+      background: rgba(0, 245, 160, 0.08);
+      border: 1px solid rgba(0, 245, 160, 0.35);
       margin-bottom: 18px;
     }
 
     .hero {
-      max-width: 780px;
-      margin-bottom: 50px;
+      padding: 72px 24px 52px;
+      text-align: center;
     }
 
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.15;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.12;
       margin-bottom: 18px;
     }
 
-    .hero p {
-      font-size: 17px;
-      color: #c9d1d9;
-      margin-bottom: 28px;
+    .hero h1 .hl {
+      color: var(--cyan);
     }
 
-    .hero-actions {
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: #c9d1d9;
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
       display: flex;
+      justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
     }
 
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 50px;
-    }
-
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--neon);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .kpi-card .num {
+    .btn {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 8px;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 32px;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--neon);
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s ease;
     }
 
-    .kpi-card .label {
-      font-size: 12px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-top: 4px;
+    .btn-primary {
+      background: var(--neon);
+      color: #070b0f;
+      box-shadow: 0 0 22px rgba(0, 245, 160, 0.32);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 32px rgba(0, 245, 160, 0.58);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 217, 245, 0.08);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 217, 245, 0.4);
+    }
+
+    .btn-secondary:hover {
+      background: var(--cyan);
+      color: #070b0f;
     }
 
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      color: var(--cyan);
-      margin-bottom: 18px;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 700px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
-      margin-bottom: 50px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
     }
 
     .card {
-      background: var(--card);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card-accent {
+      border-top: 2px solid var(--neon);
+    }
+
+    .card-cyan {
+      border-top: 2px solid var(--cyan);
     }
 
     .card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
+      font-size: 1.15rem;
+      color: var(--cyan);
       margin-bottom: 10px;
-      color: #ffffff;
     }
 
-    .card p {
-      font-size: 14px;
+    .card p, .card li {
       color: #c9d1d9;
+      font-size: 0.94rem;
     }
 
-    .partners {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 40px;
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
     }
 
-    .partner-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #e6edf3;
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .kpi-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--neon);
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
     }
 
     footer {
       border-top: 1px solid var(--border);
+      padding: 28px 24px;
       text-align: center;
-      padding: 26px 20px;
-      font-size: 13px;
       color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
     }
 
     footer a {
@@ -239,92 +275,115 @@
 <body>
 
   <header>
-    <div class="nav-container">
-      <div class="brand">ETNOBIOTECH <span>| SAFe-UFPE</span></div>
-      <a class="btn-primary" href="https://etnobiotech.onrender.com" target="_blank">
-        Acessar Plataforma
-      </a>
+    <div class="nav-wrap">
+      <a href="#" class="brand">ETNOBIOTECH <span>v6.6 • BNDES Garagem</span></a>
+      <nav>
+        <a href="#solucao">Solução</a>
+        <a href="#modulo16">Módulo 16 m² ESG</a>
+        <a href="#impacto">Impacto</a>
+        <a href="https://etnobiotech.onrender.com" target="_blank" rel="noopener">Abrir App</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="badge">Bioeconomia • Agropecuária • BNDES Garagem</div>
-      <h1>Inteligência territorial e laboratório móvel para gerar renda no campo.</h1>
-      <p>
-        A <strong>EtnobioTech</strong> é uma plataforma <em>phygital</em> (software em R/IA + laboratório itinerante)
-        que diagnostica territórios via etnobiologia, estrutura cadeias produtivas
-        (<strong>mel, tilápia/aquaponia, aves e SAFs/horta</strong>) e realiza análises rápidas de solo, água e bioinsumos.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="https://etnobiotech.onrender.com" target="_blank">
-          Abrir App v6.6 (Ao Vivo)
-        </a>
-        <a class="btn-outline" href="https://www.instagram.com/safe_ufpe/" target="_blank">
-          Conhecer o SAFe-UFPE
-        </a>
-      </div>
-    </section>
+  <section class="hero container">
+    <span class="badge">Bioeconomia • Agroecologia Urbana • Recife / Jaboatão – PE</span>
+    <h1>Inteligência territorial e <span class="hl">laboratório móvel</span> para gerar renda no campo</h1>
+    <p>
+      Plataforma <em>phygital</em> que une software em R/Shiny, dados abertos de clima e biodiversidade, acessibilidade por voz e o modelo replicável de <strong>Módulo Produtivo de 16 m² no conceito ESG</strong>.
+    </p>
+    <div class="cta-group">
+      <a href="https://etnobiotech.onrender.com" target="_blank" rel="noopener" class="btn btn-primary">Acessar Plataforma Ao Vivo</a>
+      <a href="#modulo16" class="btn btn-secondary">Conhecer o Módulo 16 m² ESG</a>
+    </div>
+  </section>
 
-    <section class="kpis">
-      <div class="kpi-card">
-        <div class="num">73</div>
-        <div class="label">Ações de campo em PE</div>
+  <section id="solucao" class="container">
+    <h2 class="section-title">Modelo Phygital</h2>
+    <p class="section-sub">Decisão técnica acessível para agricultura familiar, comunidades periféricas e gestores públicos.</p>
+    <div class="grid-2">
+      <div class="card card-accent">
+        <h3>Digital — Plataforma EtnobioTech</h3>
+        <ul>
+          <li>Clima em tempo real (Open-Meteo) e guia de biodiversidade (iNaturalist).</li>
+          <li>Monitoramento de 4 cadeias: Horta/SAF, Meliponicultura, Aquaponia/Água e Aves.</li>
+          <li>Leitura em áudio para inclusão digital e acessibilidade no campo.</li>
+          <li>Relatórios automáticos em Word e CSV prontos para ATER e PNAE.</li>
+        </ul>
       </div>
-      <div class="kpi-card">
-        <div class="num">2.300+</div>
-        <div class="label">Beneficiários diretos</div>
+      <div class="card card-cyan">
+        <h3>Físico — Laboratório Itinerante</h3>
+        <ul>
+          <li>Bioanálises rápidas de solo, água, mel e bioinsumos.</li>
+          <li>Oficinas científicas e extensão universitária (SAFe-UFPE).</li>
+          <li>Implantação assistida nas comunidades e escolas parceiras.</li>
+          <li>Ponte direta com compras institucionais e feiras agroecológicas.</li>
+        </ul>
       </div>
-      <div class="kpi-card">
-        <div class="num">10</div>
-        <div class="label">Projetos parceiros</div>
-      </div>
-      <div class="kpi-card">
-        <div class="num">12</div>
-        <div class="label">Escolas EREM atendidas</div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <h2 class="section-title">Nossas Frentes de Atuação</h2>
-    <section class="grid-3">
-      <div class="card">
-        <h3>Plataforma R/IA & Acessibilidade</h3>
-        <p>
-          Diagnósticos em linguagem acessível com leitura em áudio, mapas em tempo real (Open-Meteo),
-          monitoramento de solo, mel, água/pH e aves, além de relatórios prontos em CSV e Word para ATER e PNAE.
-        </p>
+  <section id="modulo16" class="container">
+    <h2 class="section-title">Módulo Replicável de 16 m² ESG</h2>
+    <p class="section-sub">
+      Baseado no <strong>Projeto AMAOSAHF no conceito ESG</strong>, o módulo integra 7 ações estratégicas em economia circular no mesmo espaço residencial ou solidário — com foco inicial em 30 mulheres em situação de vulnerabilidade social[cite: 2, 4, 8].
+    </p>
+    <div class="grid-3">
+      <div class="card card-accent">
+        <h3>Pilar Ambiental (E)</h3>
+        <ul>
+          <li>Captação de água da chuva em cisternas verticais de 1.500 L[cite: 26].</li>
+          <li>Biofiltro com uso e reuso contínuo do sistema hídrico[cite: 2].</li>
+          <li>Integração de tilápia, camarão, hortaliças, flores melíferas e abelhas nativas sem ferrão[cite: 2, 7].</li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>Laboratório Itinerante</h3>
-        <p>
-          Unidade móvel de bioanálise rápida de solo, água, mel e bioinsumos, levando extensão rural (ATER)
-          e oficinas científicas sobre abelhas nativas e clima diretamente para comunidades e escolas públicas.
-        </p>
+      <div class="card card-cyan">
+        <h3>Pilar Social (S)</h3>
+        <ul>
+          <li>30 mulheres qualificadas e protagonismo feminino[cite: 2, 17].</li>
+          <li>150 pessoas impactadas indiretamente nas famílias[cite: 7].</li>
+          <li>Segurança alimentar, hídrica e geração de renda recorrente[cite: 2, 8].</li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>Consultoria Ambiental de Impacto</h3>
-        <p>
-          Apoio a planos de manejo, restauração ecológica e EIA/RIMA acelerados pela base de dados
-          etnobiológicos e de biodiversidade coletada nos territórios.
-        </p>
+      <div class="card card-accent">
+        <h3>Pilar Governança (G)</h3>
+        <ul>
+          <li>Matriz Lógica (eficiência, eficácia e efetividade) padrão ONU, BID e TCU[cite: 11, 13].</li>
+          <li>Comitê de Governança Compartilhada e Diretoria ESG[cite: 4, 6].</li>
+          <li>Alinhamento a 14 dos 17 ODS da ONU e trilha para cooperativismo[cite: 10, 31].</li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <h2 class="section-title">Parceiros e Validação em Campo</h2>
-    <section class="partners">
-      <div class="partner-pill">UFPE / SAFe-UFPE</div>
-      <div class="partner-pill">SEBRAE</div>
-      <div class="partner-pill">Prefeitura do Recife</div>
-      <div class="partner-pill">SUAPE</div>
-      <div class="partner-pill">D&amp;A Consult</div>
-      <div class="partner-pill">LABioPlante</div>
-    </section>
-  </main>
+  <section id="impacto" class="container">
+    <h2 class="section-title">Indicadores de Viabilidade (Ciclo de Referência)</h2>
+    <p class="section-sub">Números da Ação Estratégica 1 (água da chuva) simuláveis diretamente na nova aba <strong>ESG &amp; Módulo 16m²</strong> do aplicativo[cite: 24, 25].</p>
+    <div class="grid-4">
+      <div class="card card-accent">
+        <div class="kpi-num">67,64%</div>
+        <div class="kpi-label">Lucratividade por Ciclo[cite: 24]</div>
+      </div>
+      <div class="card card-cyan">
+        <div class="kpi-num">83,71%</div>
+        <div class="kpi-label">Margem de Contribuição[cite: 24]</div>
+      </div>
+      <div class="card card-cyan">
+        <div class="kpi-num">13,54%</div>
+        <div class="kpi-label">Ponto de Equilíbrio[cite: 24]</div>
+      </div>
+      <div class="card card-accent">
+        <div class="kpi-num">24 meses</div>
+        <div class="kpi-label">Retorno do Investimento (PRI)[cite: 25]</div>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <p>
-      <strong>EtnobioTech</strong> — Jaboatão dos Guararapes / Recife, PE •
-      Contato: <a href="mailto:mirella.ribeiro@ufpe.br">mirella.ribeiro@ufpe.br</a>
+      <strong>EtnobioTech</strong> • Jaboatão dos Guararapes / Recife – PE •
+      <a href="https://github.com/lellamelipona/etnobiotech" target="_blank" rel="noopener">GitHub</a> •
+      <a href="https://etnobiotech.onrender.com" target="_blank" rel="noopener">Aplicativo Ao Vivo</a>
     </p>
   </footer>
 
