@@ -1,6 +1,6 @@
 FROM rocker/shiny:latest
 
-# Instala dependências de sistema para pacotes como curl, httr, xml2 e officer
+# Instala dependências de sistema (incluindo GDAL, GEOS, PROJ e UDUNITS para leaflet/sf/raster)
 RUN apt-get update && apt-get install -y \
     libcurl4-openssl-dev \
     libssl-dev \
@@ -12,6 +12,12 @@ RUN apt-get update && apt-get install -y \
     libpng-dev \
     libtiff5-dev \
     libjpeg-dev \
+    libgdal-dev \
+    libgeos-dev \
+    libproj-dev \
+    libudunits2-dev \
+    libsqlite3-dev \
+    cmake \
     && rm -rf /var/lib/apt/lists/*
 
 # Instala os pacotes R usados pelo app EtnobioTech
