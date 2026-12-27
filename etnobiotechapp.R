@@ -632,15 +632,21 @@ server <- function(input, output, session) {
     }
   })
 
+  # MAPA 1: MINHA ROÇA (SATÉLITE + MAPA DE RUA, SEM API KEY)
   output$mapa_propriedade <- renderLeaflet({
     df <- dados_avaliados()
     leaflet(df) %>%
-      addProviderTiles(providers$CartoDB.DarkMatter) %>%
+      addProviderTiles(providers$Esri.WorldImagery, group = "Satélite") %>%
+      addProviderTiles(providers$OpenStreetMap, group = "Mapa de Rua") %>%
       addCircleMarkers(
         lng = ~lng, lat = ~lat, layerId = ~id,
         color = ~ifelse(status_cor == "red", "#ff4d6d", ifelse(status_cor == "orange", "#ffb703", "#00f5a0")),
-        radius = 12, fillOpacity = 0.85, stroke = TRUE, weight = 2,
+        radius = 12, fillOpacity = 0.9, stroke = TRUE, weight = 2,
         label = ~paste0(nome, " — ", status_label)
+      ) %>%
+      addLayersControl(
+        baseGroups = c("Satélite", "Mapa de Rua"),
+        options = layersControlOptions(collapsed = FALSE)
       )
   })
 
@@ -696,11 +702,17 @@ server <- function(input, output, session) {
     }
   })
 
+  # MAPA 2: ANOTAR MEDIÇÃO (SATÉLITE + MAPA DE RUA, SEM API KEY)
   output$mapa_coleta <- renderLeaflet({
     leaflet() %>%
-      addProviderTiles(providers$CartoDB.DarkMatter) %>%
+      addProviderTiles(providers$Esri.WorldImagery, group = "Satélite") %>%
+      addProviderTiles(providers$OpenStreetMap, group = "Mapa de Rua") %>%
       setView(lng = -34.949134, lat = -8.050306, zoom = 18) %>%
-      addMarkers(lng = input$in_lng, lat = input$in_lat)
+      addMarkers(lng = input$in_lng, lat = input$in_lat) %>%
+      addLayersControl(
+        baseGroups = c("Satélite", "Mapa de Rua"),
+        options = layersControlOptions(collapsed = FALSE)
+      )
   })
 
   observeEvent(input$mapa_coleta_click, {
@@ -746,14 +758,21 @@ server <- function(input, output, session) {
     div(class = "bloco-tecnico", strong("Recomendações de manejo: "), d$vento, " ", d$luz)
   })
 
+  # MAPA 3: PAINEL DO GESTOR (SATÉLITE + MAPA DE RUA, SEM API KEY)
   output$mapa_gestor <- renderLeaflet({
     df <- dados_avaliados()
     leaflet(df) %>%
-      addProviderTiles(providers$CartoDB.DarkMatter) %>%
+      addProviderTiles(providers$Esri.WorldImagery, group = "Satélite") %>%
+      addProviderTiles(providers$OpenStreetMap, group = "Mapa de Rua") %>%
       addCircleMarkers(
         lng = ~lng, lat = ~lat,
         color = ~ifelse(status_cor == "red", "#ff4d6d", ifelse(status_cor == "orange", "#ffb703", "#00f5a0")),
-        radius = 10, fillOpacity = 0.85, label = ~paste0(nome, " (", status_label, ")")
+        radius = 10, fillOpacity = 0.9, stroke = TRUE, weight = 2,
+        label = ~paste0(nome, " (", status_label, ")")
+      ) %>%
+      addLayersControl(
+        baseGroups = c("Satélite", "Mapa de Rua"),
+        options = layersControlOptions(collapsed = FALSE)
       )
   })
 
