@@ -12,7 +12,7 @@ library(officer)
 # 1. BANCO LOCAL (CSV) + GUIA DE INSETOS E ABELHAS + INTERNET (CLIMA E FOTOS)
 # ==============================================================================
 
-ARQUIVO_HIST <- "historico_etnobiotech_v66.csv"
+ARQUIVO_HIST <- "historico_etnobiotech_v67.csv"
 
 rotulo_tipo <- function(tipo) {
   case_when(
@@ -216,8 +216,9 @@ carregar_historico <- function() {
   if (file.exists(ARQUIVO_HIST)) {
     df <- read.csv2(ARQUIVO_HIST, stringsAsFactors = FALSE) %>%
       mutate(data = as.Date(data))
-    if (!"declividade_pct" %in% names(df)) {
-      df$declividade_pct <- ifelse(df$tipo == "rocado", 14, 0)
+    colunas_novas <- c("declividade_pct", "amonia_ppm", "nitrito_ppm", "nitrato_ppm", "condutividade_us", "chuva_local_mm")
+    for (col in colunas_novas) {
+      if (!col %in% names(df)) df[[col]] <- NA_real_
     }
     return(df)
   } else {
@@ -233,6 +234,11 @@ carregar_historico <- function() {
       ph = c(6.1, 5.9, 5.8, 3.9, 6.9, 7.0),
       brix_umidade_mel = c(NA, NA, NA, 19.2, NA, NA),
       declividade_pct = c(14, 14, 14, 4, 2, 0),
+      amonia_ppm = c(NA, NA, NA, NA, 0.2, NA),
+      nitrito_ppm = c(NA, NA, NA, NA, 0.05, NA),
+      nitrato_ppm = c(NA, NA, NA, NA, 25, NA),
+      condutividade_us = c(NA, NA, NA, NA, 620, NA),
+      chuva_local_mm = c(0, 2, 5, 5, 5, 5),
       data = as.Date(c(Sys.Date() - 14, Sys.Date() - 7, Sys.Date(), Sys.Date(), Sys.Date(), Sys.Date())),
       stringsAsFactors = FALSE
     )
@@ -254,7 +260,8 @@ gerar_diagnostico <- function(df_historico, chuva_5d, temp_max = 31) {
         tipo == "rocado" & !is.na(umidade_solo) & umidade_solo < 45                 ~ "orange",
         tipo == "colmeia" & !is.na(brix_umidade_mel) & brix_umidade_mel >= 20       ~ "red",
         tipo == "colmeia" & !is.na(brix_umidade_mel) & brix_umidade_mel >= 18.5     ~ "orange",
-        tipo == "agua" & (ph < 5.5 | ph > 8.5)                                      ~ "orange",
+        tipo == "agua" & ((!is.na(amonia_ppm) & amonia_ppm >= 1.0) | (!is.na(nitrito_ppm) & nitrito_ppm >= 0.5)) ~ "red",
+        tipo == "agua" & ((!is.na(amonia_ppm) & amonia_ppm >= 0.25) | (!is.na(nitrito_ppm) & nitrito_ppm >= 0.1) | ph < 5.5 | ph > 8.5) ~ "orange",
         tipo == "aves" & (ph < 6.0 | ph > 8.0)                                      ~ "orange",
         tipo == "aves" & temp_max >= 33                                             ~ "orange",
         TRUE                                                                        ~ "green"
@@ -279,10 +286,15 @@ gerar_diagnostico <- function(df_historico, chuva_5d, temp_max = 31) {
           sprintf("O mel em %s está quase pronto para colher, com %.1f por cento de umidade. Espere um dia de sol firme.", nome, brix_umidade_mel),
         tipo == "colmeia" & status_cor == "green" ~
           sprintf("Mel no ponto em %s! Umidade em %.1f por cento. Boa hora para colher.", nome, brix_umidade_mel),
+        tipo == "agua" & status_cor == "red" ~
+          sprintf("Alerta na água em %s! Amônia em %.2f ou nitrito em %.2f mg/L. Troque parte da água agora e cheque o biofiltro para proteger os peixes.",
+                  nome, ifelse(is.na(amonia_ppm), 0, amonia_ppm), ifelse(is.na(nitrito_ppm), 0, nitrito_ppm)),
         tipo == "agua" & status_cor == "orange" ~
-          sprintf("Atenção com a água em %s. O pH está em %.1f. %s", nome, ph, gerar_dica_ph(ph, "agua")),
+          sprintf("Atenção com a água em %s. pH em %.1f, amônia em %.2f e nitrito em %.2f mg/L. Observe o biofiltro e reduza a ração por 24 horas.",
+                  nome, ph, ifelse(is.na(amonia_ppm), 0, amonia_ppm), ifelse(is.na(nitrito_ppm), 0, nitrito_ppm)),
         tipo == "agua" ~
-          sprintf("A água em %s está boa, com pH em %.1f. %s", nome, ph, gerar_dica_ph(ph, "agua")),
+          sprintf("A água em %s está equilibrada! pH em %.1f, amônia em %.2f, nitrito em %.2f e nitrato em %.0f mg/L.",
+                  nome, ph, ifelse(is.na(amonia_ppm), 0, amonia_ppm), ifelse(is.na(nitrito_ppm), 0, nitrito_ppm), ifelse(is.na(nitrato_ppm), 0, nitrato_ppm)),
         tipo == "aves" & temp_max >= 33 ~
           sprintf("Atenção em %s. Calor alto previsto (%.0f graus). Garanta água fresca na sombra e boa ventilação no galinheiro.", nome, temp_max),
         tipo == "aves" & status_cor == "orange" ~
@@ -317,7 +329,7 @@ tema_futurista <- bs_theme(
 ui <- page_navbar(
   title = tags$span(
     style = "font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 1.5px; color: #00f5a0;",
-    "ETNOBIOTECH ", tags$span(style = "color: #8b949e; font-size: 12px; font-weight: 400;", "v6.6 | BNDES Garagem")
+    "ETNOBIOTECH ", tags$span(style = "color: #8b949e; font-size: 12px; font-weight: 400;", "v6.7 | BNDES Garagem")
   ),
   bg = "#0b1117",
   theme = tema_futurista,
@@ -430,14 +442,14 @@ ui <- page_navbar(
     )
   ),
 
-  # ABA 2: ANOTAR MEDIÇÃO
+  # ABA 2: ANOTAR MEDIÇÃO (COM KIT LAB ITINERANTE)
   nav_panel(
     title = "Anotar Medição",
     layout_sidebar(
       sidebar = sidebar(
-        title = "Nova Anotação",
+        title = "Kit Lab — Nova Anotação",
         bg = "#0b1117",
-        textInput("in_nome", "Nome do lugar:", value = "Horta Anual"),
+        textInput("in_nome", "Nome do lugar:", value = "Aquaponia / Recursos Hídricos"),
         selectInput("in_tipo", "Cadeia produtiva / Área:", choices = c(
           "Horta / SAF" = "rocado",
           "Caixas de Abelha (Mel)" = "colmeia",
@@ -446,18 +458,26 @@ ui <- page_navbar(
         )),
         conditionalPanel(
           condition = "input.in_tipo == 'rocado'",
-          sliderInput("in_umidade", "Quão molhada está a terra (%):", min = 5, max = 95, value = 22),
+          sliderInput("in_umidade", "Umidade da terra (%):", min = 5, max = 95, value = 22),
           sliderInput("in_decliv", "Inclinação / Ladeira (%):", min = 0, max = 45, value = 14)
         ),
         conditionalPanel(
           condition = "input.in_tipo == 'colmeia'",
-          sliderInput("in_brix", "Água no mel (%):", min = 15, max = 25, value = 19.2, step = 0.2)
+          sliderInput("in_brix", "Umidade do mel (%):", min = 15, max = 25, value = 19.2, step = 0.2)
         ),
-        sliderInput("in_ph", "Acidez / pH:", min = 3.5, max = 9.0, value = 6.5, step = 0.1),
+        conditionalPanel(
+          condition = "input.in_tipo == 'agua'",
+          numericInput("in_amonia", "Amônia NH3/NH4 (mg/L):", value = 0.20, min = 0, max = 10, step = 0.05),
+          numericInput("in_nitrito", "Nitrito NO2 (mg/L):", value = 0.05, min = 0, max = 5, step = 0.05),
+          numericInput("in_nitrato", "Nitrato NO3 (mg/L):", value = 25, min = 0, max = 200, step = 5),
+          numericInput("in_cond", "Condutividade CE (µS/cm):", value = 620, min = 0, max = 5000, step = 10)
+        ),
+        sliderInput("in_ph", "Acidez / pH:", min = 3.5, max = 9.0, value = 6.9, step = 0.1),
+        numericInput("in_chuva_local", "Pluviômetro local (mm):", value = 0, min = 0, max = 300, step = 1),
         hr(),
         p(style = "font-size: 12px; color: #8b949e;", "Toque no mapa ao lado para marcar o lugar:"),
-        numericInput("in_lat", "Latitude:", value = -8.050306, step = 0.0005),
-        numericInput("in_lng", "Longitude:", value = -34.949134, step = 0.0005),
+        numericInput("in_lat", "Latitude:", value = -8.050395, step = 0.0005),
+        numericInput("in_lng", "Longitude:", value = -34.949139, step = 0.0005),
         actionButton("btn_salvar_kit", "Salvar Medição", class = "btn-tech", icon = icon("floppy-disk"))
       ),
       card(
@@ -727,10 +747,15 @@ server <- function(input, output, session) {
       tipo = input$in_tipo,
       lat = input$in_lat,
       lng = input$in_lng,
-      umidade_solo = ifelse(input$in_tipo == "rocado", input$in_umidade, NA),
+      umidade_solo = ifelse(input$in_tipo == "rocado", input$in_umidade, NA_real_),
       ph = input$in_ph,
-      brix_umidade_mel = ifelse(input$in_tipo == "colmeia", input$in_brix, NA),
+      brix_umidade_mel = ifelse(input$in_tipo == "colmeia", input$in_brix, NA_real_),
       declividade_pct = ifelse(input$in_tipo == "rocado", input$in_decliv, 0),
+      amonia_ppm = ifelse(input$in_tipo == "agua", input$in_amonia, NA_real_),
+      nitrito_ppm = ifelse(input$in_tipo == "agua", input$in_nitrito, NA_real_),
+      nitrato_ppm = ifelse(input$in_tipo == "agua", input$in_nitrato, NA_real_),
+      condutividade_us = ifelse(input$in_tipo == "agua", input$in_cond, NA_real_),
+      chuva_local_mm = input$in_chuva_local,
       data = Sys.Date(),
       stringsAsFactors = FALSE
     )
@@ -739,7 +764,7 @@ server <- function(input, output, session) {
     write.csv2(df_novo, ARQUIVO_HIST, row.names = FALSE, fileEncoding = "UTF-8")
     output$feedback_kit <- renderUI({
       div(class = "bloco-tecnico", style = "margin-top:10px;",
-          strong(style = "color:#00f5a0;", "Medição salva com sucesso!"), " Já aparece no mapa e nos relatórios.")
+          strong(style = "color:#00f5a0;", "Medição salva com sucesso!"), " Já aparece no mapa, no diagnóstico e nos relatórios.")
     })
   })
 
@@ -794,7 +819,7 @@ server <- function(input, output, session) {
   output$tabela_gestor <- renderTable({
     dados_avaliados() %>%
       mutate(Cadeia = rotulo_tipo(tipo)) %>%
-      select(Nome = nome, Cadeia, Status = status_label, pH = ph)
+      select(Nome = nome, Cadeia, Status = status_label, pH = ph, `Amônia` = amonia_ppm, `Nitrito` = nitrito_ppm)
   })
 
   output$baixar_csv <- downloadHandler(
@@ -802,7 +827,7 @@ server <- function(input, output, session) {
     content = function(file) { write.csv2(dados_avaliados(), file, row.names = FALSE, fileEncoding = "UTF-8") }
   )
 
-  # RELATÓRIO WORD PROFISSIONAL (ATER / PNAE + ESG)
+  # RELATÓRIO WORD PROFISSIONAL (ATER / PNAE + ESG + KIT LAB)
   output$baixar_docx <- downloadHandler(
     filename = function() {
       paste0("Relatorio_Tecnico_EtnobioTech_ATER_PNAE_", format(Sys.Date(), "%Y-%m-%d"), ".docx")
@@ -815,6 +840,10 @@ server <- function(input, output, session) {
           `Cadeia Produtiva` = Cadeia,
           `Situação` = status_label,
           `pH` = ph,
+          `Amônia (mg/L)` = amonia_ppm,
+          `Nitrito (mg/L)` = nitrito_ppm,
+          `Nitrato (mg/L)` = nitrato_ppm,
+          `Chuva Local (mm)` = chuva_local_mm,
           `Diagnóstico e Recomendação Técnica` = mensagem_voz
         )
 
@@ -848,7 +877,7 @@ server <- function(input, output, session) {
         body_add_par(paste("Orientação de saúde no campo:", dicas$saude)) %>%
         body_add_par("") %>%
 
-        body_add_par("2. Diagnóstico por Cadeia Produtiva", style = "heading 2") %>%
+        body_add_par("2. Diagnóstico por Cadeia Produtiva (Kit Lab Itinerante)", style = "heading 2") %>%
         body_add_table(value = df_rel, style = "table_template") %>%
         body_add_par("") %>%
 
