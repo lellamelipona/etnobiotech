@@ -309,7 +309,7 @@ gerar_diagnostico <- function(df_historico, chuva_5d, temp_max = 31) {
 }
 
 # ==============================================================================
-# 2. VISUAL — BUSINESS FUTURISTA (ESCURO, LIMPO) COM PALAVRAS SIMPLES
+# 2. VISUAL — BUSINESS FUTURISTA (ESCURO, LIMPO) COM LOGO OFICIAL
 # ==============================================================================
 
 tema_futurista <- bs_theme(
@@ -327,9 +327,17 @@ tema_futurista <- bs_theme(
 )
 
 ui <- page_navbar(
-  title = tags$span(
-    style = "font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 1.5px; color: #00f5a0;",
-    "ETNOBIOTECH ", tags$span(style = "color: #8b949e; font-size: 12px; font-weight: 400;", "v6.7 | BNDES Garagem")
+  title = tags$div(
+    style = "display: flex; align-items: center; gap: 10px;",
+    tags$img(
+      src = "https://lellamelipona.github.io/etnobiotech/logo.png",
+      style = "height: 34px; width: 34px; object-fit: cover; border-radius: 50%; border: 1px solid #00f5a0;"
+    ),
+    tags$span(
+      style = "font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 1.5px; color: #00f5a0;",
+      "ETNOBIOTECH ",
+      tags$span(style = "color: #8b949e; font-size: 11px; font-weight: 400;", "v6.7 | BNDES Garagem")
+    )
   ),
   bg = "#0b1117",
   theme = tema_futurista,
