@@ -1,6 +1,6 @@
 FROM rocker/shiny:latest
 
-# Instala dependências de sistema (incluindo GDAL, GEOS, PROJ e UDUNITS para leaflet/sf/raster)
+# Instala dependências de sistema mínimas
 RUN apt-get update && apt-get install -y \
     libcurl4-openssl-dev \
     libssl-dev \
@@ -17,11 +17,10 @@ RUN apt-get update && apt-get install -y \
     libproj-dev \
     libudunits2-dev \
     libsqlite3-dev \
-    cmake \
     && rm -rf /var/lib/apt/lists/*
 
-# Instala todos os pacotes R usados pelo app EtnobioTech v6.7
-RUN R -e "install.packages(c('shiny', 'bslib', 'base64enc', 'httr', 'jsonlite', 'dplyr', 'ggplot2', 'leaflet', 'officer', 'readr', 'stringr'), repos='https://cloud.r-project.org/')"
+# Instala pacotes R pré-compilados (rápido no Render)
+RUN R -e "options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/latest')); install.packages(c('shiny', 'bslib', 'base64enc', 'httr', 'jsonlite', 'dplyr', 'ggplot2', 'leaflet', 'officer'), Ncpus = 2)"
 
 # Copia todos os arquivos do repositório para o servidor
 COPY . /srv/shiny-server/
@@ -29,4 +28,4 @@ COPY . /srv/shiny-server/
 # Porta padrão do Render
 EXPOSE 10000
 
-CMD ["R", "-e", "shiny::runApp('/srv/shiny-server/app.R', host='0.0.0.0', port=10000)"]
+CMD ["R", "-e", "shiny::runApp('/srv/shiny-server/etnobiotechapp.R', host='0.0.0.0', port=10000)"]
