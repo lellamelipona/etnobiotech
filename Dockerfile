@@ -19,8 +19,8 @@ RUN apt-get update && apt-get install -y \
     libsqlite3-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Instala pacotes R pré-compilados (rápido no Render)
-RUN R -e "options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/latest')); install.packages(c('shiny', 'bslib', 'base64enc', 'httr', 'jsonlite', 'dplyr', 'ggplot2', 'leaflet', 'officer'), Ncpus = 2)"
+# Instala pacotes R pré-compilados e recompila xml2 para a versão local da libxml2
+RUN R -e "options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/latest')); install.packages(c('shiny', 'bslib', 'base64enc', 'httr', 'jsonlite', 'dplyr', 'ggplot2', 'leaflet', 'officer'), Ncpus = 2); install.packages('xml2', repos = 'https://cloud.r-project.org/', type = 'source')"
 
 # Copia todos os arquivos do repositório para o servidor
 COPY . /srv/shiny-server/
